@@ -38,8 +38,7 @@ def test_local_lead_form_reaches_success_with_synthetic_api_response(
         browser = playwright.chromium.launch(headless=True)
         page = browser.new_page(viewport={"width": 1365, "height": 900})
         page.route("https://**/*", lambda route: route.abort())
-        page.add_init_script(
-            """window.fetch = async (url, options = {}) => {
+        page.add_init_script("""window.fetch = async (url, options = {}) => {
                 if (url !== 'http://localhost:8001/api/v1/leads') {
                     throw new Error('Unexpected external fetch blocked by local E2E');
                 }
@@ -49,8 +48,7 @@ def test_local_lead_form_reaches_success_with_synthetic_api_response(
                     status: 201,
                     clone: () => ({ json: async () => ({ id: 'synthetic-lead-1' }) }),
                 };
-            };"""
-        )
+            };""")
         try:
             page.goto(f"{site_url}/#demo", wait_until="domcontentloaded")
 

@@ -78,10 +78,16 @@ def test_generated_docs_use_current_favicon_and_public_social_card() -> None:
     assert docs_title == "Документация CodeGraph"
     assert docs_description.startswith("Документация CodeGraph:")
     assert ru_index.find("meta", property="og:title")["content"] == docs_title
-    assert ru_index.find("meta", attrs={"name": "twitter:title"})["content"] == docs_title
-    assert ru_index.find("meta", property="og:description")["content"].replace(
-        "\xa0", " "
-    ) == docs_description
-    assert ru_index.find("meta", attrs={"name": "twitter:description"})[
-        "content"
-    ].replace("\xa0", " ") == docs_description
+    assert (
+        ru_index.find("meta", attrs={"name": "twitter:title"})["content"] == docs_title
+    )
+    assert (
+        ru_index.find("meta", property="og:description")["content"].replace("\xa0", " ")
+        == docs_description
+    )
+    assert (
+        ru_index.find("meta", attrs={"name": "twitter:description"})["content"].replace(
+            "\xa0", " "
+        )
+        == docs_description
+    )
