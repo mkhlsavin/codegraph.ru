@@ -38,7 +38,8 @@ TECHNICAL_HELPERS = (
 )
 SHARED_SECTION_IDS = {"faq", "pilot", "sources", "next-step"}
 PROOF_SELECTORS = (
-    "table, pre, [data-visual-kind], .cg-resource-card, .cg-resource-preview, "
+    "table, pre, [data-visual-kind], [data-product-diagram], "
+    ".cg-resource-card, .cg-resource-preview, "
     ".cg-blog-feature-card, .cg-blog-topic-card, a.rounded-cg-card"
 )
 ABSTRACT_PATTERNS = (

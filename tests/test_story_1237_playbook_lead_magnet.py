@@ -347,7 +347,7 @@ def test_playbook_form_script_keeps_failure_closed_and_reveals_on_success() -> N
         'link.removeAttribute("tabindex")',
         "link.hidden = true",
         "consent: consent.checked",
-        "sessionStorage",
+        "localStorage",
         "AbortController",
         "lead_api_400",
         "lead_api_422",
@@ -355,7 +355,7 @@ def test_playbook_form_script_keeps_failure_closed_and_reveals_on_success() -> N
         "lead_api_5xx",
     ):
         assert contract in source
-    assert "localStorage" not in source
+    assert "sessionStorage" not in source
 
 
 def test_playbook_public_metadata_and_route_registry() -> None:
